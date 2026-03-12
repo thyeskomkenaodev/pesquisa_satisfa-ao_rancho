@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa de Satisfação - Rancho do Açaí</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #f3e8ff; /* Roxo claro */
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            max-width: 700px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid #6a0dad; /* Roxo */
+        }
+        h1 {
+            color: #4b0082; /* Roxo escuro */
+            text-align: center;
+            margin-top: 0;
+            font-size: 28px;
+        }
+        h2 {
+            color: #6a0dad; /* Roxo */
+            text-align: center;
+            margin-top: 0;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .logo img {
+            max-width: 150px; /* Ajuste este valor para aumentar ou diminuir a logo */
+            height: auto;
+        }
+        .pergunta {
+            margin-bottom: 25px;
+        }
+        .pergunta label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #555;
+        }
+        .notas {
+            display: flex;
+            justify-content: space-between;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .notas label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: normal;
+            background: #f9f5ff; /* Roxo claríssimo */
+            padding: 8px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 0;
+            border: 1px solid #d9c0ff; /* Roxo claro */
+        }
+        .notas label:hover {
+            background: #e6d9ff; /* Roxo mais claro ainda */
+        }
+        .notas input[type="radio"] {
+            accent-color: #6a0dad; /* Roxo */
+            transform: scale(1.1);
+            margin: 0;
+        }
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            resize: vertical;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        button {
+            background: #6a0dad; /* Roxo */
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: background 0.2s;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background: #4b0082; /* Roxo escuro */
+        }
+        button.limpar {
+            background: #b19cd9; /* Roxo médio */
+            margin-top: 10px;
+        }
+        button.limpar:hover {
+            background: #8a6bb5; /* Roxo médio escuro */
+        }
+        hr {
+            margin: 30px 0 20px;
+            border: 1px solid #eee;
+        }
+        .resumo {
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        #resumoConteudo {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            margin: 15px 0;
+        }
+        .hidden {
+            display: none;
+        }
+        #agradecimento {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: 500;
+        }
+        .feedback-item {
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+        }
+        .feedback-item:last-child {
+            border-bottom: none;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #999;
+            font-size: 14px;
+        }
+        .destaque {
+            background: #f0e6ff;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 500;
+            color: #4b0082;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <!-- Certifique-se de colocar o nome correto do arquivo da sua imagem aqui -->
+            <img src="logo_ranch.jpeg" alt="Logo Rancho do Açaí">
+        </div>
+        <h1>Rancho do Açaí</h1>
+        <h2>Pesquisa de Satisfação</h2>
+        
+        <div class="destaque">
+            Sua opinião é essencial para melhorarmos nosso açaí e atendimento!
+        </div>
+
+        <form id="feedbackForm">
+            <!-- Pergunta 1: Indicaria? -->
+            <div class="pergunta">
+                <label>🍨 De 1 a 5, o quanto você indicaria o Rancho do Açaí para amigos?</label>
+                <div class="notas">
+                    <label><input type="radio" name="indicaria" value="1" required> 1</label>
+                    <label><input type="radio" name="indicaria" value="2"> 2</label>
+                    <label><input type="radio" name="indicaria" value="3"> 3</label>
+                    <label><input type="radio" name="indicaria" value="4"> 4</label>
+                    <label><input type="radio" name="indicaria" value="5"> 5</label>
+                </div>
+            </div>
+
+            <!-- Pergunta 2: Atendimento -->
+            <div class="pergunta">
+                <label>👥 De 1 a 5, como você avalia o atendimento da nossa equipe?</label>
+                <div class="notas">
+                    <label><input type="radio" name="atendimento" value="1" required> 1</label>
+                    <label><input type="radio" name="atendimento" value="2"> 2</label>
+                    <label><input type="radio" name="atendimento" value="3"> 3</label>
+                    <label><input type="radio" name="atendimento" value="4"> 4</label>
+                    <label><input type="radio" name="atendimento" value="5"> 5</label>
+                </div>
+            </div>
+
+            <!-- Pergunta 3: Qualidade do Açaí -->
+            <div class="pergunta">
+                <label>🍧 De 1 a 5, como você avalia a qualidade do nosso açaí (sabor, textura, temperatura)?</label>
+                <div class="notas">
+                    <label><input type="radio" name="acai" value="1" required> 1</label>
+                    <label><input type="radio" name="acai" value="2"> 2</label>
+                    <label><input type="radio" name="acai" value="3"> 3</label>
+                    <label><input type="radio" name="acai" value="4"> 4</label>
+                    <label><input type="radio" name="acai" value="5"> 5</label>
+                </div>
+            </div>
+
+            <!-- Pergunta 4: Complementos (frutas, granola, etc) -->
+            <div class="pergunta">
+                <label>🥭 De 1 a 5, como você avalia a variedade e qualidade dos complementos (frutas, granola, leite em pó, etc)?</label>
+                <div class="notas">
+                    <label><input type="radio" name="complementos" value="1" required> 1</label>
+                    <label><input type="radio" name="complementos" value="2"> 2</label>
+                    <label><input type="radio" name="complementos" value="3"> 3</label>
+                    <label><input type="radio" name="complementos" value="4"> 4</label>
+                    <label><input type="radio" name="complementos" value="5"> 5</label>
+                </div>
+            </div>
+
+            <!-- Pergunta 5: Entrega (DELIVERY) -->
+            <div class="pergunta">
+                <label>🛵 De 1 a 5, como você avalia a entrega (se foi delivery)? (se não usou, considere como nota máxima)</label>
+                <div class="notas">
+                    <label><input type="radio" name="entrega" value="1" required> 1</label>
+                    <label><input type="radio" name="entrega" value="2"> 2</label>
+                    <label><input type="radio" name="entrega" value="3"> 3</label>
+                    <label><input type="radio" name="entrega" value="4"> 4</label>
+                    <label><input type="radio" name="entrega" value="5"> 5</label>
+                </div>
+            </div>
+
+            <!-- Pergunta 6: Ambiente (se comeu no local) -->
+            <div class="pergunta">
+                <label>🏠 De 1 a 5, como você avalia o ambiente e conforto da loja?</label>
+                <div class="notas">
+                    <label><input type="radio" name="ambiente" value="1" required> 1</label>
+                    <label><input type="radio" name="ambiente" value="2"> 2</label>
+                    <label><input type="radio" name="ambiente" value="3"> 3</label>
+                    <label><input type="radio" name="ambiente" value="4"> 4</label>
+                    <label><input type="radio" name="ambiente" value="5"> 5</label>
+                </div>
+            </div>
+
+            <!-- Campo de melhorias -->
+            <div class="pergunta">
+                <label for="melhorias">💡 O que poderíamos melhorar? (sugestões são bem-vindas!)</label>
+                <textarea id="melhorias" name="melhorias" rows="4" placeholder="Ex: mais opções de frutas, açaí mais cremoso, atendimento mais rápido..."></textarea>
+            </div>
+
+            <!-- Onde consumiu? -->
+            <div class="pergunta">
+                <label for="local">📍 Onde você consumiu? (opcional)</label>
+                <input type="text" id="local" name="local" placeholder="Ex: Mesa 3, Balcão, Delivery, Estacionamento">
+            </div>
+
+            <button type="submit">Enviar Feedback</button>
+        </form>
+
+        <div id="agradecimento" class="hidden"></div>
+
+        <hr>
+
+        <div class="resumo">
+            <h2>Resumo das Avaliações</h2>
+            <button id="verResumo" type="button">Atualizar Resumo</button>
+            <div id="resumoConteudo"></div>
+            <button id="limparDados" class="limpar" type="button">Limpar Todos os Dados</button>
+        </div>
+        
+        <div class="footer">
+            <span>🍨 Rancho do Açaí </span>
+        </div>
+    </div>
+
+    <script>
+        // Chave para armazenamento no localStorage
+        const STORAGE_KEY = 'feedbacks_rancho_acai';
+
+        // --- Funções auxiliares ---
+        function carregarFeedbacks() {
+            const dados = localStorage.getItem(STORAGE_KEY);
+            return dados ? JSON.parse(dados) : [];
+        }
+
+        function salvarFeedback(feedback) {
+            const feedbacks = carregarFeedbacks();
+            feedbacks.push(feedback);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(feedbacks));
+        }
+
+        function limparTodosFeedbacks() {
+            localStorage.removeItem(STORAGE_KEY);
+        }
+
+        function calcularResumo() {
+            const feedbacks = carregarFeedbacks();
+            if (feedbacks.length === 0) {
+                return {
+                    total: 0,
+                    mediaIndicaria: null,
+                    mediaAtendimento: null,
+                    mediaAcai: null,
+                    mediaComplementos: null,
+                    mediaEntrega: null,
+                    mediaAmbiente: null,
+                    ultimos: []
+                };
+            }
+
+            let somaIndicaria = 0;
+            let somaAtendimento = 0;
+            let somaAcai = 0;
+            let somaComplementos = 0;
+            let somaEntrega = 0;
+            let somaAmbiente = 0;
+
+            feedbacks.forEach(f => {
+                somaIndicaria += f.indicaria;
+                somaAtendimento += f.atendimento;
+                somaAcai += f.acai;
+                somaComplementos += f.complementos;
+                somaEntrega += f.entrega;
+                somaAmbiente += f.ambiente;
+            });
+
+            return {
+                total: feedbacks.length,
+                mediaIndicaria: (somaIndicaria / feedbacks.length).toFixed(2),
+                mediaAtendimento: (somaAtendimento / feedbacks.length).toFixed(2),
+                mediaAcai: (somaAcai / feedbacks.length).toFixed(2),
+                mediaComplementos: (somaComplementos / feedbacks.length).toFixed(2),
+                mediaEntrega: (somaEntrega / feedbacks.length).toFixed(2),
+                mediaAmbiente: (somaAmbiente / feedbacks.length).toFixed(2),
+                ultimos: feedbacks.slice(-5).reverse()
+            };
+        }
+
+        function exibirResumo() {
+            const resumo = calcularResumo();
+            const conteudo = document.getElementById('resumoConteudo');
+            
+            if (resumo.total === 0) {
+                conteudo.innerHTML = '<p style="text-align:center; color:#777;">Nenhum feedback registrado ainda.</p>';
+                return;
+            }
+
+            let html = `
+                <p><strong>Total de respostas:</strong> ${resumo.total}</p>
+                <p><strong>Média de indicação:</strong> ${resumo.mediaIndicaria} / 5 🍨</p>
+                <p><strong>Média de atendimento:</strong> ${resumo.mediaAtendimento} / 5 👥</p>
+                <p><strong>Média do açaí:</strong> ${resumo.mediaAcai} / 5 🍧</p>
+                <p><strong>Média dos complementos:</strong> ${resumo.mediaComplementos} / 5 🥭</p>
+                <p><strong>Média da entrega:</strong> ${resumo.mediaEntrega} / 5 🛵</p>
+                <p><strong>Média do ambiente:</strong> ${resumo.mediaAmbiente} / 5 🏠</p>
+                <hr>
+                <p><strong>Últimos 5 feedbacks:</strong></p>
+            `;
+
+            resumo.ultimos.forEach((fb, index) => {
+                const data = new Date(fb.data).toLocaleString('pt-BR');
+                html += `
+                    <div class="feedback-item">
+                        <small>${data} ${fb.local ? '- ' + fb.local : ''}</small><br>
+                        🍨 ${fb.indicaria} | 👥 ${fb.atendimento} | 🍧 ${fb.acai} | 🥭 ${fb.complementos} | 🛵 ${fb.entrega} | 🏠 ${fb.ambiente}<br>
+                        <em>"${fb.melhorias || 'Sem sugestões'}"</em>
+                    </div>
+                `;
+            });
+
+            conteudo.innerHTML = html;
+        }
+
+        // --- Eventos ---
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Capturar valores
+            const indicaria = document.querySelector('input[name="indicaria"]:checked')?.value;
+            const atendimento = document.querySelector('input[name="atendimento"]:checked')?.value;
+            const acai = document.querySelector('input[name="acai"]:checked')?.value;
+            const complementos = document.querySelector('input[name="complementos"]:checked')?.value;
+            const entrega = document.querySelector('input[name="entrega"]:checked')?.value;
+            const ambiente = document.querySelector('input[name="ambiente"]:checked')?.value;
+            const melhorias = document.getElementById('melhorias').value.trim();
+            const local = document.getElementById('local').value.trim();
+
+            if (!indicaria || !atendimento || !acai || !complementos || !entrega || !ambiente) {
+                alert('Por favor, selecione todas as notas antes de enviar.');
+                return;
+            }
+
+            // Criar objeto de feedback
+            const feedback = {
+                indicaria: parseInt(indicaria),
+                atendimento: parseInt(atendimento),
+                acai: parseInt(acai),
+                complementos: parseInt(complementos),
+                entrega: parseInt(entrega),
+                ambiente: parseInt(ambiente),
+                melhorias: melhorias,
+                local: local,
+                data: new Date().toISOString()
+            };
+
+            // Salvar
+            salvarFeedback(feedback);
+
+            // Exibir agradecimento
+            const divAgradecimento = document.getElementById('agradecimento');
+            divAgradecimento.textContent = 'Obrigado por avaliar o Rancho do Açaí! Sua opinião nos ajuda a servir um açaí ainda melhor! 🍨';
+            divAgradecimento.classList.remove('hidden');
+
+            // Limpar formulário
+            document.querySelectorAll('input[type="radio"]:checked').forEach(radio => radio.checked = false);
+            document.getElementById('melhorias').value = '';
+            document.getElementById('local').value = '';
+
+            // Esconder mensagem após 5 segundos
+            setTimeout(() => {
+                divAgradecimento.classList.add('hidden');
+            }, 5000);
+
+            // Atualizar resumo
+            exibirResumo();
+        });
+
+        document.getElementById('verResumo').addEventListener('click', exibirResumo);
+
+        document.getElementById('limparDados').addEventListener('click', function() {
+            const senhaDigitada = prompt('Para apagar todos os dados, digite a senha de administrador:');
+
+            if (senhaDigitada === null) {
+                return; // Usuário cancelou o prompt
+            }
+
+            // A senha "238500" codificada em Base64.
+            // Isso evita expor a senha diretamente, sendo uma alternativa mais simples
+            // e compatível que o método de hash anterior.
+            const SENHA_CODIFICADA = 'MjM4NTAw';
+
+            // Codificamos a senha digitada (btoa) para comparar com a versão armazenada.
+            if (btoa(senhaDigitada.trim()) === SENHA_CODIFICADA) {
+                if (confirm('Senha correta. Tem certeza que deseja apagar TODOS os feedbacks? Esta ação não pode ser desfeita.')) {
+                    limparTodosFeedbacks();
+                    exibirResumo();
+                    alert('Todos os dados de feedback foram apagados com sucesso.');
+                }
+            } else {
+                alert('Senha incorreta. A operação foi cancelada.');
+            }
+        });
+
+        // Mostrar resumo ao carregar a página
+        window.addEventListener('load', exibirResumo);
+    </script>
+</body>
+</html>
